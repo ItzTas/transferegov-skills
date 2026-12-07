@@ -48,10 +48,11 @@ Referência para o Passo 0 da `SKILL.md`. Leia o processo com o MCP do SEI (`sei
 | Se houve remanejamento | **Ofício do deputado** pedindo o remanejamento | Vale mais que o espelho: use a "Meta nova" e a "Justificativa nova" e o valor novo. Só o autor assina esse pedido, então o ofício também prova a autoria. |
 | Confirmação de valor, natureza e autor | Declaração de Disponibilidade Orçamentária (DDO) | Assinada pelo secretário da pasta. |
 | CNPJ e razão social | **Cartão CNPJ** do processo | Não copie o CNPJ de planilha nem de texto lido de PDF. |
-| Público-Alvo | Texto genérico | O usuário usou "População do Estado de Roraima." |
+| Público-Alvo | Texto genérico, na abrangência do objeto | Ação que atende o estado todo: "População do Estado de Roraima." (programas da SESAU). Evento ou projeto num município só: a população desse município, ex. "População do município de Rorainópolis." (2026-00092). Tire a abrangência da Meta do espelho/ofício e do plano de trabalho. |
 | Resultados Esperados | Texto genérico | O usuário pediu algo **genérico**, sem nome de evento. Ex.: "Ampliação do acesso da população do Estado de Roraima à cultura e fortalecimento da produção e da difusão cultural no Estado." Monte com palavras do espelho e do nome da ação. |
 | Tipo de Instrumento, normativo, categoria de despesa | Plano de trabalho aprovado ou Justificativa de Inexigibilidade | Ex.: "Termo de Fomento", "exclusivamente custeio", "custeio de serviços de terceiros". |
 | Requisitos | "Checklist Fomento" anexado no processo | Ver "Requisitos" abaixo. |
+| Anexo "Emenda N" do programa | Sem remanejamento: o **QDD (espelho)**. Com remanejamento: o **ofício do deputado** | O ofício traz número, autor, UO, funcional, natureza, fonte, valor, Meta e Justificativa novas, além do bloco cancelado; o espelho mostraria o destino antigo. Anexo opcional: programas de outros órgãos só anexam o checklist (varredura de 07/12/2026). |
 
 Se o usuário quiser textos mais completos, use o **plano de trabalho aprovado mais recente** (o
 processo pode ter várias versões; vale a última aprovada pela secretaria, não a primeira enviada pela
@@ -162,7 +163,11 @@ colunas "Entregue Sim/Não" são da análise, não do programa). O padrão do us
 - uma linha por item, no formato `01 - <especificação> | Dispositivo legal: <dispositivo>`;
 - tudo no bloco **Condicionantes para Recepção de Recursos**; Habilitação e Regularidade vazias;
 - **Cláusula Suspensiva: pergunte.** No 2026-00079 (SECULT) o usuário pediu marcada em todas; no
-  2026-00080 (SESAU), no mesmo dia, pediu desmarcada em todas;
+  2026-00080 (SESAU), no mesmo dia, pediu desmarcada em todas. Em 07/12/2026 o Detalhamento do 00079
+  mostrava "Não" em todas as 19, então confira na tela antes de copiar um programa antigo;
+- **armadilha da tela:** o checkbox do cabeçalho da coluna "Cláusula Suspensiva" (marcar todos) vem
+  marcado, e cada item incluído entra com a cláusula marcada mesmo com o checkbox da linha de inclusão
+  vazio. Para deixar todas desmarcadas, desmarque o do cabeçalho depois de incluir e salve (2026-00092);
 - itens com mais de 300 caracteres resumidos (limite do campo, ver `transferegov/telas.md`), mantendo o
   dispositivo legal.
 

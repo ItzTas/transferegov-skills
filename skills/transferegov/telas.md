@@ -109,12 +109,22 @@ treinamento 3.1.0, nos cinco vínculos estaduais da conta de teste):
    - O pedido ao administrador tem três formas: adicionar a unidade (ex. a secretaria) na lista de
      habilitados da parametrização certa; marcar "Habilitado Subordinados?" na linha do governo do
      estado, o que libera todas as unidades abaixo dele; ou marcar "Habilitar para todos". Diga qual
-     parametrização (ex. "Termo de Fomento / Decreto Estadual nº 40.317-E") e qual unidade (CNPJ e
-     nome do vínculo).
+     parametrização (ex. "Termo de Fomento / Decreto Estadual nº 40.317-E") e qual unidade.
+     **Mande o CNPJ da unidade já no primeiro pedido**, junto com o nome: os administradores sempre
+     pedem o CNPJ antes de mexer na parametrização. Em 07/12/2026, no pedido de Convênio para a SESAU,
+     a primeira resposta do administrador foi só "cnpj". Exemplo de pedido: "Poderia adicionar na
+     parametrização da SESAU (CNPJ 84.013.408/0001-98) o tipo de instrumento Convênio?"
 2. **O servidor proíbe editar.** O programa vem com `permissoesEdicaoCampo`. Num programa
    **Disponibilizado**, `tipoInstrumento` e `parametrizacaoEsteira` vêm com `permitirEditar:false`
    (chave `DISP_SEM_PROPOSTA`), **mesmo sem proposta**, e os dois ficam travados com o valor salvo.
    Em Elaboração, os dois ficam livres. Escolha tipo e parceria certos antes de disponibilizar.
+
+**Produção RR, 07/12/2026:** no vínculo da SESAU, `tipos-instrumento` devolveu só "Termo de Fomento";
+o "Convênio" não estava habilitado para ela. A SEINF já tinha programas de convênio com município
+(2026-00091 e 2026-00093), com a parceria "Convênio / Decreto Estadual nº 40.332-E, de 24 de março de
+2026". O decreto no SEI é o **40.322-E** (SEI 22008984); o "40.332" é o nome gravado na
+parametrização. Programa de convênio ganha a aba **Contrapartida** (regra "Administração Pública
+Municipal, 2% à 10%") e a Origem de Recurso "Contrapartida" + "Repasse".
 
 **Mandato do ente não trava esses campos.** No treinamento, o mandato do ente de MG foi encerrado na
 véspera (sem mandato vigente) e a inclusão de programa seguiu com o tipo e a parceria selecionáveis,
@@ -203,6 +213,9 @@ linha, todos em Condicionantes; a Cláusula Suspensiva variou entre programas (`
 - Funcionalidades vistas: Análise Relatório de Execução, Análises, Dados, Instrumento, Intervenções,
   Outros, Plano de Trabalho, Publicações, Relatório de Execução, Subrogação
 - A tabela tem a coluna "Obrigatório" (checkbox)
+- Automação: o Tipo é texto livre, sem autocomplete. A Funcionalidade abre um `listbox` "Options List"
+  (`getByRole('option')`). O checkbox do cabeçalho `#marcarTodosComoObrigatorios` marca todas as
+  linhas; o ícone "?" ao lado dele abre um modal de ajuda que bloqueia os cliques até ser fechado.
 - Ex. usado:
 
   | Tipo | Funcionalidade | Obrigatório |
@@ -411,6 +424,12 @@ CNPJ tem máscara: preencher o campo de uma vez (`fill`) não habilita a lupa; d
 - Campos: Anexo (upload "Selecione os arquivos") e Descrição (Opcional). Botões "Cancelar"/"Confirmar".
 - Na tabela, "Data e Hora" mostra "Será gerado após salvar": o anexo só grava com o "Salvar Rascunho" do
   programa.
+- Automação: o `input[type=file]#upload` do modal aceita `setInputFiles` direto (não abre file chooser).
+  O primeiro botão do modal é o "X" de fechar, não o upload. A Descrição fica em
+  `br-input[name=descricao] input`.
+- Na tabela, a Descrição de cada linha é um campo editável (`br-input#descAnexo`): o `innerText` da
+  linha vem vazio nessa coluna. Leia o `value` do input antes de concluir que a descrição se perdeu.
+  A linha só tem "Excluir" (lixeira, com confirmação AT003), não tem editar.
 - Limites mostrados na tela:
 
   | Tipo | Programa | Terceiro Setor |

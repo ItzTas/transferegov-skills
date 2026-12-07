@@ -5,7 +5,7 @@ description: Use when filling a Transferegov.br plano de trabalho item or propos
 
 # Listas de consulta do Transferegov
 
-**REQUIRED BACKGROUND:** use `transferegov:navegacao`.
+**REQUIRED BACKGROUND:** use `transferegov:transferegov`.
 
 ## Visão geral
 

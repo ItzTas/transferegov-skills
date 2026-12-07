@@ -5,7 +5,7 @@ description: Use when a repassador/concedente must analyse a proposal received i
 
 # Analisar proposta (repassador)
 
-**REQUIRED BACKGROUND:** use `transferegov:navegacao` (login, vínculo, regras de confirmação, `erros.md`).
+**REQUIRED BACKGROUND:** use `transferegov:transferegov` (login, vínculo, regras de confirmação, `erros.md`).
 
 ## Visão geral
 
@@ -23,7 +23,7 @@ Enviada para Análise ──Iniciar Análise──> Proposta Em Análise ──I
 Tudo nesta skill foi testado no treinamento 2.39.2 com uma proposta fictícia: iniciar, registrar
 análises, encaminhar para complementação, desfazer o encaminhamento, concluir com aprovação, concluir
 com rejeição e estornar a conclusão. Perfil exigido: "Gestor Repassador - Atos Preparatórios - nível 1" (único com
-"Realizar Análise"; ver `navegacao/perfis.md`).
+"Realizar Análise"; ver `transferegov/perfis.md`).
 
 ## Passo 0: reúna os dados
 

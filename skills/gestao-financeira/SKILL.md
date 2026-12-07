@@ -5,7 +5,7 @@ description: Use when working in Transferegov.br / Esteira de Parcerias Gestão 
 
 # Gestão Financeira da parceria: extrato, ingressos e OPP
 
-**REQUIRED BACKGROUND:** use `transferegov:navegacao` (login, regras de confirmação, `telas.md`, `erros.md`).
+**REQUIRED BACKGROUND:** use `transferegov:transferegov` (login, regras de confirmação, `telas.md`, `erros.md`).
 
 ## Visão geral
 

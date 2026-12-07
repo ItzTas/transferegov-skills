@@ -13,6 +13,27 @@ Referência para o Passo 0 da `SKILL.md`. Leia o processo com o MCP do SEI (`sei
   uma linha por destino de cada emenda, com autor, órgão, objeto, valor, processo e situação. É nela que
   aparece como uma emenda foi **dividida** (a 42 de 2026 tem quatro linhas, uma por OSC, que somam o
   valor da LOA).
+- Duas planilhas do Google Drive, compartilhadas com o usuário, cobrem todas as emendas do ano. Leia
+  com o MCP do Google Drive: `search_files` pelo título, depois `download_file_content` com
+  `exportMimeType` de xlsx e `openpyxl` (as abas são grandes demais para `read_file_content`).
+  - **"CONTROLE EMENDAS PARLAMENTARES - LOA 2026"** (cabeçalho da SEPLAN, Coordenadoria Geral de
+    Orçamento Público). Aba "MAPA GERAL DAS EMENDAS - LOA 20…", cabeçalho na linha 9: nº da emenda,
+    tipo (EII, ECI, ECNI), autor, valor, UO de origem e de destino, funcional programática, natureza,
+    meta, "SEI / FIPLAN" e valores empenhado, liquidado e pago. Emenda remanejada tem **duas linhas**:
+    a de origem zerada e a de destino com o valor. A aba "CÁLC. EMENDAS INDIVIDUAIS - LOA" numera os
+    parlamentares; em 2026 o número bateu com o Código do Parlamentar do Transferegov nos dois casos
+    conferidos (21 Rarison Barbosa, 4 Catarina Guerra).
+  - **"BD EMENDA PARLAMENTAR CONSOLIDADO (2023, 2024, 2025, 2026)"**. Abas "EMENDAS" (emenda no formato
+    `2026.114`, autoria, indicação, valor), "PROCESSOS E AGÊNCIAS" (processo SEI original),
+    "EMPENHOS" (nº do empenho, cujo prefixo é a UO que executa, ex. `20601.0001.26.03999-4`) e
+    "MOVIMENTAÇÕES" (cada versão da emenda, com o processo SEI e a data da alteração).
+  - Servem para conferir autor, tipo, valor, UO e processo, e para achar o processo de remanejamento.
+    Não substituem o SEI. No Reflorescer (2026), as duas deram à emenda 193 a meta "Reforço nos
+    recursos do Termo de Fomento n° 037/2025", que no Ofício 74/2026/SESAU/CGPLAN/DO (SEI 22435736,
+    processo 20101.032877/2026.86) é só da emenda 358. A meta da 193 nesse ofício é "Execução do
+    Projeto Saúde no Lar", a mesma do Ofício 190/2026 da Comissão. Quando a planilha diverge, confira
+    no ofício de remanejamento da secretaria (o processo citado na coluna "SEI / FIPLAN" ou em
+    "MOVIMENTAÇÕES"). Nenhuma das duas registra o apoiador de emenda coletiva.
 - No MCP, o protocolo pode ir com ponto ou hífen antes do dígito (`37101.000528/2026.06` ou `-06`).
   `sei_pesquisar_processos` faz busca no texto e traz muito ruído; prefira o número.
 
@@ -36,8 +57,20 @@ Se o usuário quiser textos mais completos, use o **plano de trabalho aprovado m
 processo pode ter várias versões; vale a última aprovada pela secretaria, não a primeira enviada pela
 OSC). Documentos sem assinatura (nota técnica, justificativa em minuta) não valem como fonte.
 
-Diga ao usuário de onde saiu cada valor (documento e número SEI). Quando o texto for montagem sua,
-diga isso.
+Ao mostrar o programa preenchido, dê para **cada campo** a origem, com o que o usuário precisa para
+abrir e conferir:
+
+| Origem | O que informar |
+|---|---|
+| SEI | Número do processo, tipo e nome do documento (como aparece na árvore), número SEI do documento e a posição dele na árvore (o MCP não informa a pasta; a posição na lista de `sei_arvore_processo` ajuda a achar) |
+| Planilha ou outro arquivo do usuário | Caminho do arquivo, aba e linha/coluna (ex. mapeamento BB Ágil: arquivo, linha da ação 2179). Planilha do Drive: título, aba e linha |
+| Outro programa no Transferegov | Código do programa (ex. 2026-00084) e aba onde está o valor |
+| Registro de padrões ou skill | Caminho do arquivo e a linha (data · programa · campo) |
+| Site ou publicação (MTO, DOE, Diário da ALE) | URL ou edição e a página |
+| Decisão do usuário nesta conversa | "Você pediu" e o que foi dito |
+| Texto montado pelo agente | "Montagem minha", e a partir de quê |
+
+Nunca deixe um campo sem origem.
 
 ## Código orçamentário (campo Unidade Gestora)
 
@@ -86,11 +119,18 @@ secretaria).
   normalmente. Os dois abriram pelo **IdProcedimento** (`sei_arvore_processo("24136040")`). Para achar o
   id: `sei_pesquisar_processos` pela especificação (nome da OSC, "Emenda nº 38/2026") ou o link de um
   documento de outro processo que cite este. Não conclua que o número da planilha está errado antes de
-  tentar o id.
+  tentar o id. Receita que funcionou para 20101.032877/2026.86: `sei_pesquisar_processos(palavras_chave=
+  "<número do processo>")` traz documentos de **outros** processos que citam o número; abra um deles
+  com `sei_ler_documento` e o link do número tem `id_protocolo=<id>` (aqui, a Justificativa SEI
+  22343852 deu `24315012`); depois `sei_listar_documentos(protocolo_formatado="<id>")`.
 - **Árvore grande:** processos com 80+ documentos estouram o limite de saída. O resultado vai para um
   arquivo; extraia com `jq` só número SEI, tipo, nome, unidade e se está assinado. A árvore do
-  Reflorescer voltou com exatamente 200 documentos, o que pode ser um teto do MCP: se der 200, os
-  documentos mais recentes podem ter ficado de fora.
+  Reflorescer voltou com exatamente 200 documentos, e o teto se confirmou: o processo tinha 209, e os 9
+  que faltavam eram os mais novos (plano de trabalho readequado, certidão de viabilidade, autorização
+  do Governador). Se der 200, rode `sei_listar_documentos(protocolo_formatado=<IdProcedimento>,
+  ordem="desc")`: o campo `total` diz quantos existem, e a lista começa pelos mais novos.
+  Anexo PDF não abre com `sei_ler_documento` ("deve-se chamar o serviço correspondente"): baixe com
+  `sei_baixar_anexo` e leia com `pdftotext`.
 
 ## Um programa por projeto
 
@@ -123,7 +163,7 @@ colunas "Entregue Sim/Não" são da análise, não do programa). O padrão do us
 - tudo no bloco **Condicionantes para Recepção de Recursos**; Habilitação e Regularidade vazias;
 - **Cláusula Suspensiva: pergunte.** No 2026-00079 (SECULT) o usuário pediu marcada em todas; no
   2026-00080 (SESAU), no mesmo dia, pediu desmarcada em todas;
-- itens com mais de 300 caracteres resumidos (limite do campo, ver `navegacao/telas.md`), mantendo o
+- itens com mais de 300 caracteres resumidos (limite do campo, ver `transferegov/telas.md`), mantendo o
   dispositivo legal.
 
 O PDF do checklist é escaneado: renderize as páginas (`pdftoppm`) e leia as imagens.

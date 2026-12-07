@@ -32,7 +32,7 @@ As páginas ficam dentro de um iframe: use as refs do `browser_snapshot`, não s
 - Menu ☰ > Gestão da Parceria > Parceria. URL `/ep-atos-prep-web/atos-prep/proposta/consulta`
   (treinamento 2.39.2). Breadcrumb Início > Atos Preparatórios > Parceria > Consulta.
 - Na 2.37.1 o submenu Gestão da Parceria mostrava Parceria, Domicílio Bancário e Parlamentar Estadual
-  para um recebedor municipal (manual CI). Já está refletido em `navegacao`.
+  para um recebedor municipal (manual CI). Já está refletido em `transferegov`.
 - **2.39.2** (treinamento): filtros Código da Parceria (`0000-00000000`), Ente Recebedor/Proponente,
   Situação da Parceria, Nome da Parceria, Tags, Cadastrada Via Integração, Possui Empenho, Número
   Externo; seções recolhidas "Programa", "Recebedor/Proponente", "Refine sua Busca". Recebedor tem o
@@ -124,7 +124,7 @@ Período de Execução (início e fim); Descrição da Etapa (Opcional) (1000); 
 | Valor Unitário | número | "R$ 0,0000" (4 casas). |
 | Quantidade | número | "0,0000". |
 | Total | leitura | Calculado. |
-| Classificação de Despesa | busca + lupa, "?" | Valores **não vistos**. Clique na lupa (regra de `navegacao`). |
+| Classificação de Despesa | busca + lupa, "?" | Valores **não vistos**. Clique na lupa (regra de `transferegov`). |
 
 **Subaba "Cronogramas"**:
 
@@ -238,7 +238,7 @@ impedem o envio e aparecem como mensagem.
 
 ## Mensagens
 
-Códigos vistos só nos manuais (não estão em `navegacao/erros.md`):
+Códigos vistos só nos manuais (não estão em `transferegov/erros.md`):
 
 | Código | Texto | Onde | O que fazer |
 |---|---|---|---|

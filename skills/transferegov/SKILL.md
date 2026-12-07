@@ -1,5 +1,5 @@
 ---
-name: navegacao
+name: transferegov
 description: Use when operating Transferegov.br / Esteira de Parcerias (parcerias.transferegov.sistema.gov.br or the training environment tre-siconv) through a browser or Playwright - logging in with gov.br, finding a menu or screen, reading an error code like ER039, ER148, ER001, AT001, AT008, or before any save, enviar, disponibilizar or autorizar action there. Covers state-level (estadual) emendas parlamentares.
 ---
 
@@ -103,7 +103,7 @@ usuário.
 |---|---|
 | Consultar, pesquisar, abrir detalhamento | Livre. |
 | Incluir/Salvar/Salvar Rascunho | Siga o **modo de confirmação** combinado no início da tarefa (seção abaixo). **Exceção:** cada OPP (pagamento) tem o seu próprio "ok" antes de salvar (`transferegov:gestao-financeira`). |
-| **Disponibilizar** (programa) | **Nunca clique.** Quem clica "Disponibilizar" e o "Sim" do AT008 é o usuário, nem com "ok" ou pedido direto. Deixe o programa salvo, peça que ele clique e espere ele avisar (`transferegov:programa-emenda`, passo 8). |
+| **Disponibilizar** (programa) | **Nunca clique.** Quem clica "Disponibilizar" e o "Sim" do AT008 é o usuário, nem com "ok" ou pedido direto. Deixe o programa salvo, peça que ele clique e espere ele avisar (`transferegov:programa-emenda`, passo 8). Depois do primeiro save, o rodapé do programa mostra "Disponibilizar" **ao lado** de "Salvar Rascunho": clique o save só pelo nome exato (`getByRole('button', {name: 'Salvar Rascunho', exact: true})`, conferindo que há um único botão), nunca por posição, cor, ref antiga ou "o último botão do rodapé". |
 | **Enviar para Análise**, **Iniciar Análise**, **Encaminhar para Complementação**, **Concluir Análise**, aprovar/rejeitar, **Enviar ao Obrasgov**, **autorizar OPP** | **Sempre** pare e peça confirmação explícita, separada, para aquele item, mesmo com um "ok" geral. São ações que publicam, tramitam ou movem dinheiro, e várias não têm volta. "Faz rápido" ou "pode seguir" não autoriza. |
 | Excluir, estornar, cancelar | Confirmação explícita, citando o item. |
 | Validação do sistema | Nunca contorne com `browser_evaluate` ou JS. Erro = corrija o dado ou pare e pergunte. |
@@ -116,6 +116,11 @@ Se a tarefa tem **mais de uma gravação**, pergunte antes da primeira qual modo
   "Salvar"**, mostre a tela preenchida (`browser_take_screenshot` ou os valores lidos dos campos) e espere
   o "ok" daquele item. Só então salve e confira o IN001.
 - **Lista única:** mostre a lista completa do que vai gravar, espere um "ok" e grave tudo.
+- **Rascunho livre:** o usuário pode dizer que "Salvar Rascunho" não precisa de "ok" (rascunho não
+  publica nada e pode ser editado depois). Aí salve o rascunho sempre que terminar uma aba ou antes de
+  sair da tela, sem perguntar, e mostre o que foi salvo para ele validar. Continua proibido clicar
+  "Disponibilizar", e as ações da linha "Enviar para Análise..." da tabela acima continuam pedindo
+  confirmação.
 
 "Pode fazer", "adiciona os outros" e parecidos aprovam **o conteúdo**, não trocam o modo. Se o usuário
 disse que quer confirmar antes de gravar, é item por item, com a tela preenchida, mesmo que a lista já
@@ -139,6 +144,11 @@ chega tarde demais.
   IN001. Não conte com o sistema para avisar que há dados não salvos. Essa gravação segue o modo de
   confirmação: se o usuário ainda não deu o "ok", peça antes de sair. Nunca saia da tela com dados
   preenchidos e não salvos.
+- **Salve cedo, por causa da sessão.** A sessão cai em ~20 minutos e, ao clicar "Salvar Rascunho"
+  depois disso, a página vai para o login do gov.br e **tudo o que estava preenchido se perde**. Em
+  04/12/2026 a aba Dados de um programa, com 6 anexos, se perdeu assim. Olhe o relógio ao lado da
+  unidade antes de começar uma aba longa, e salve assim que os campos obrigatórios estiverem
+  preenchidos.
 - **Carregamento:** muitas telas mostram "Carregando" depois de abrir. Use
   `browser_wait_for` com `textGone: "Carregando"` antes de ler a tela.
 - **Checkbox:** o rótulo cobre a caixa (padrão visual gov.br). Clique no rótulo (`label[for=...]`) ou

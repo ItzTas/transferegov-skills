@@ -5,7 +5,7 @@ description: Use when a Relatório de Execução must be sent or analyzed in Tra
 
 # Relatório de Execução: envio (proponente) e análise (concedente)
 
-**REQUIRED BACKGROUND:** use `transferegov:navegacao` (login, regras de confirmação, `telas.md`, `erros.md`).
+**REQUIRED BACKGROUND:** use `transferegov:transferegov` (login, regras de confirmação, `telas.md`, `erros.md`).
 
 ## Visão geral
 

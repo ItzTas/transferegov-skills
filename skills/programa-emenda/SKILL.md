@@ -5,7 +5,7 @@ description: Use when registering a state parliamentary amendment (emenda parlam
 
 # Cadastrar programa de emenda parlamentar estadual
 
-**REQUIRED BACKGROUND:** use `transferegov:navegacao` (login, regras de confirmação, `telas.md`, `erros.md`).
+**REQUIRED BACKGROUND:** use `transferegov:transferegov` (login, regras de confirmação, `telas.md`, `erros.md`).
 
 ## Visão geral
 
@@ -69,7 +69,7 @@ pergunta são os que o usuário confirmou no resumo do passo 0 ou que estão no 
 
 ### Conferir os parlamentares na fonte oficial (RR)
 
-Parlamentar estadual não se exclui (`navegacao/telas.md`), então confira a lista do usuário antes de
+Parlamentar estadual não se exclui (`transferegov/telas.md`), então confira a lista do usuário antes de
 cadastrar. Para a LOA 2026 de Roraima, duas fontes públicas trazem os autores das emendas:
 
 - **Portal da Transparência da ALE-RR** (`transparencia.al.rr.leg.br`) > Planejamento > LOA >
@@ -95,18 +95,18 @@ Mostre a diferença uma vez e siga a decisão do usuário: o número costuma vir
 **Programa existente:** se o usuário pedir para usar um programa que já existe, abra-o em Gerenciar
 Programa. Se estiver "Disponibilizado" e tiver lápis, a edição só tem "Salvar" e grava direto no programa
 público: confirme cada mudança com o usuário. Sem lápis, confira se o vínculo ativo é o da unidade dona
-do programa (`navegacao/telas.md`); se for e mesmo assim faltar o lápis, pare e pergunte como seguir.
+do programa (`transferegov/telas.md`); se for e mesmo assim faltar o lápis, pare e pergunte como seguir.
 
 Mostre o resumo completo, marque o que você deduziu ou ainda está em dúvida, e peça ao usuário que
 revise campo por campo. Espere o "ok". Esse "ok" aprova o conteúdo das inclusões e dos "Salvar
 Rascunho" abaixo; o jeito de confirmar cada gravação segue o modo de confirmação de
-`transferegov:navegacao` (parlamentar estadual é sempre item por item). O "ok" **não** cobre o
+`transferegov:transferegov` (parlamentar estadual é sempre item por item). O "ok" **não** cobre o
 Disponibilizar: esse botão quem clica é sempre o usuário (passo 8).
 
 ## Passos
 
 Antes de trocar de aba ou sair da tela do programa, clique "Salvar Rascunho" (ou "Salvar", no programa
-disponibilizado) e espere o IN001 (`transferegov:navegacao`).
+disponibilizado) e espere o IN001 (`transferegov:transferegov`).
 
 1. **Parlamentar.** ☰ > Gestão da Parceria > Parlamentar Estadual (ou a URL
    `/ep-atos-prep-web/atos-prep/parlamentar-estadual/consulta`) e pesquise pelo código e ano.
@@ -150,6 +150,15 @@ disponibilizado) e espere o IN001 (`transferegov:navegacao`).
    - As datas do período estão certas?
    - Aba Dados com Público-Alvo, Resultado Esperado e Norma? Conta do tipo "Bancária" em Beneficiários e
      Contas? Sem isso o Disponibilizar falha depois do AT008 (ER013, ER001, ER098).
+   - **O processo mudou desde a leitura?** Liste de novo os documentos mais novos do processo SEI
+     (`sei_listar_documentos`, `ordem="desc"`) e procure a emenda na aba "MOVIMENTAÇÕES" da planilha
+     BD do Drive (`sei.md`), que mostra processos de alteração abertos depois. Em 04/12/2026 o
+     2026-00084 foi disponibilizado com o IDEHS um dia depois de a deputada pedir a troca para outra
+     OSC (Ofício 18/2026, já no processo), e ninguém viu.
+   - **Toda pendência aberta vai no topo da mensagem**, como bloqueio, com a pergunta exata, e não
+     numa nota no fim das instruções. Uma pergunta feita antes e não respondida continua aberta:
+     repita antes do Disponibilizar. Em 2026 o aviso de prazo de empenho vencido foi rebaixado a nota
+     e o usuário só soube depois de disponibilizar.
 
    Mostre ao usuário um resumo do programa (ou um `browser_take_screenshot` de cada aba) e peça que
    revise antes do passo 8.
@@ -174,7 +183,7 @@ disponibilizado) e espere o IN001 (`transferegov:navegacao`).
 Se só o nome do parlamentar está errado, edite o nome em Parlamentar Estadual; a edição é aceita mesmo
 com emenda ligada e a linha do programa passa a mostrar o nome novo. As propostas que usam a emenda também
 mostram o nome novo (Distribuição dos Recursos e Dados Bancários), até as rejeitadas. Código, Ano, Tipo e UF não se
-editam (`navegacao/telas.md`), então um parlamentar com código errado precisa ser trocado no programa.
+editam (`transferegov/telas.md`), então um parlamentar com código errado precisa ser trocado no programa.
 Testado no treinamento 2.39.2 com o programa em rascunho e também disponibilizado e recebendo propostas:
 
 1. Cadastre o parlamentar certo (passo 1).
@@ -197,7 +206,7 @@ continua ativo, então a linha do parlamentar certo entra, mas a do errado não 
 treinamento 2.39.2 com a proposta em rascunho, enviada, em análise e aprovada. A proposta não tem
 "Excluir" (nem para o recebedor, nem para o repassador), e estornar a análise e o envio até "Em
 Elaboração" não devolve a lixeira. Antes de trocar, confira se o programa já tem proposta
-(`navegacao/telas.md`, edição do programa disponibilizado). Se tiver, pare e pergunte.
+(`transferegov/telas.md`, edição do programa disponibilizado). Se tiver, pare e pergunte.
 
 **Qualquer proposta ativa trava o programa inteiro.** Um rascunho novo também conta, e a trava vale
 para todas as linhas de emenda, inclusive as que a proposta não usa.

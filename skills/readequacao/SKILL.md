@@ -5,7 +5,7 @@ description: Use when a parceria's plano de trabalho must be changed or reviewed
 
 # Readequação do plano de trabalho e intervenção (Obrasgov.br)
 
-**REQUIRED BACKGROUND:** use `transferegov:navegacao` (login, regras de confirmação, `telas.md`, `erros.md`).
+**REQUIRED BACKGROUND:** use `transferegov:transferegov` (login, regras de confirmação, `telas.md`, `erros.md`).
 Campos, abas e mensagens desta skill: **`telas.md`** nesta pasta.
 
 ## Visão geral

@@ -170,7 +170,7 @@ Unidade de Medida / Valor, com checkbox; o campo Valor só habilita depois de ma
 
 Num programa que não dispensa o plano, a proposta em elaboração já tem as abas Proposta, Plano de
 Trabalho, Dados Bancários e Histórico. O envio só passou depois de resolver, nesta ordem, ER001
-("Plano de Trabalho obrigatório(a)."), ER079, ER206 e ER126 (`navegacao/erros.md`). O mínimo aceito
+("Plano de Trabalho obrigatório(a)."), ER079, ER206 e ER126 (`transferegov/erros.md`). O mínimo aceito
 foi uma meta, uma etapa e um item somando o valor da emenda (R$ 1.000,00), mais:
 
 - **Cronograma de Desembolso:** uma parcela com Referência `01/2027`, Origem do Recurso "Repasse" (a

@@ -7,7 +7,7 @@ plugin do Claude Code e também funcionam em outros agentes que leem `SKILL.md`,
 
 | Skill | Para que serve |
 |---|---|
-| `transferegov:navegacao` | Login gov.br, menus, URLs, ambiente de treinamento, códigos de mensagem e as regras de quando pedir confirmação. As outras skills partem desta. |
+| `transferegov:transferegov` | Login gov.br, menus, URLs, ambiente de treinamento, códigos de mensagem e as regras de quando pedir confirmação. As outras skills partem desta. |
 | `transferegov:programa-emenda` | Programa de emenda, do parlamentar até o Disponibilizar (repassador). |
 | `transferegov:cadastros` | Cadastro de OSC em Terceiro Setor (resolve o ER039) e de usuário num ente estadual. |
 | `transferegov:proposta` | Incluir e enviar a proposta (recebedor). |
@@ -41,7 +41,7 @@ O agente pede confirmação antes da primeira gravação de cada tarefa. Pede de
 cada ação que publica, tramita ou movimenta dinheiro: Disponibilizar, Enviar para Análise, Concluir
 Análise, Enviar ao Obrasgov e autorizar OPP. Várias dessas ações não têm volta.
 
-Para ensaiar um fluxo sem risco, use o ambiente de treinamento do Transferegov; a skill `navegacao`
+Para ensaiar um fluxo sem risco, use o ambiente de treinamento do Transferegov; a skill `transferegov`
 explica como.
 
 ## Instalação
@@ -69,10 +69,10 @@ cp -r skills/* ~/.gemini/config/skills/
 
 Essa é a pasta global do app. Para valer só num projeto, use `.agents/skills/` dentro dele; na
 Antigravity CLI, a pasta global é `~/.gemini/antigravity-cli/skills/`. O `SKILL.md` tem de ficar logo
-abaixo da pasta da skill (`skills/navegacao/SKILL.md`, por exemplo), senão o Antigravity não acha.
+abaixo da pasta da skill (`skills/transferegov/SKILL.md`, por exemplo), senão o Antigravity não acha.
 
 Depois de copiar, abra uma sessão nova: as skills só são lidas quando a sessão começa. Os MCPs do
 Playwright e do SEI também precisam estar configurados no Antigravity.
 
-Os arquivos citam as skills com o prefixo do plugin, como `transferegov:navegacao`. No Antigravity
-o nome é só `navegacao`.
+Os arquivos citam as skills com o prefixo do plugin, como `transferegov:transferegov`. No Antigravity
+o nome é só `transferegov`.

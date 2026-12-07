@@ -62,7 +62,7 @@ Os itens mudam com o perfil e o vínculo.
 |---|---|
 | Extrato Bancário | não informado |
 | Classificar Ingresso | não informado; pelo contexto, o recebedor. O item também aparece no menu do repassador (treinamento) |
-| Analisar Classificação | "Executor Repassador - Atos Preparatórios Nível I" ou "Gestor Repassador - Atos Preparatórios Nível I" (manual, v2.1). Em `navegacao/telas.md` o nome visto é "Gestor Repassador - Atos Preparatórios - Nível 1 ( Intermediária )" |
+| Analisar Classificação | "Executor Repassador - Atos Preparatórios Nível I" ou "Gestor Repassador - Atos Preparatórios Nível I" (manual, v2.1). Em `transferegov/telas.md` o nome visto é "Gestor Repassador - Atos Preparatórios - Nível 1 ( Intermediária )" |
 | Ordenadores de Despesas - OPP | Cadastrador do módulo Cadastro (CAD2.0), que não é o Cadastrador de Discricionárias e Legais; "Cadastrador - Recebedor" (manual, v2.27.1) |
 
 Perfis de OPP (manual, v2.27.1):

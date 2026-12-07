@@ -5,7 +5,7 @@ description: Use when files from an SEI process (estatuto, ata, certidões, chec
 
 # Anexar documentos do SEI no Transferegov
 
-**REQUIRED BACKGROUND:** use `transferegov:navegacao` (regras de confirmação, `telas.md`).
+**REQUIRED BACKGROUND:** use `transferegov:transferegov` (regras de confirmação, `telas.md`).
 
 ## Visão geral
 

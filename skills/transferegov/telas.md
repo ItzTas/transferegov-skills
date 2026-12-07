@@ -130,8 +130,13 @@ sem mensagem. O mandato só entra na lista de responsáveis que assinam o instru
   - Descrição (Opcional, 200 caracteres)
   - Código do Programa BB Ágil (Opcional; "Preenchimento obrigatório para Programas que trabalham com o
     Banco do Brasil")
-  - Nome Personalizado da Conta (Opcional)
-  - Botão "Salvar"
+  - Nome Personalizado da Conta (Opcional). **Aceita só 25 caracteres** e corta o resto sem avisar
+    ("EMENDA 114, 115, 119 e 193 - SESAU" virou "EMENDA 114, 115, 119 e 19"). Confira o valor do
+    campo antes de salvar.
+  - Botão "Salvar" (salva a linha da conta, não o programa).
+  - A conta vale **por emenda**: o aviso da seção diz que, na proposta, ela é criada para cada emenda
+    referenciada. Programa com várias emendas usa uma linha só (ex. 2026-00078: "CONTA ESPECÍFICA -
+    EMENDA 118 e 194"). A linha tem Editar e Excluir.
 - **Período para Recebimento de Propostas** → "Beneficiário de Emenda Parlamentar": data início "à" data
   fim (date pickers).
 - **Beneficiários Parlamentares**: "+" abre o modal "Incluir Beneficiário Parlamentar":
@@ -143,7 +148,12 @@ sem mensagem. O mandato só entra na lista de responsáveis que assinam o instru
      tecla a tecla (`slowly:true`), a pesquisa disparou sozinha no 14º dígito, sem clicar na lupa.
   4. "Valores GND do Beneficiário Parlamentar": GND3 - Custeio (R$) e GND4 - Investimento (R$), ambos
      opcionais; Valor Total é calculado. Preencha **só** o GND que a emenda tem e deixe o outro vazio.
-  5. "Confirmar" (só habilita com parlamentar + CNPJ válidos).
+  5. **Apoiadores** (aparece quando o parlamentar é do tipo **Comissão**): Código do Parlamentar +
+     lupa → "Identificação do Apoiador: <código> - <nome>"; GND3 (R$) e GND4 (R$), com "Saldo
+     restante" calculado sobre o GND do beneficiário; Valor Indicado (calculado); botão "Incluir". A
+     tabela abaixo mostra Código / Apoiador / GND / Valor Indicado. Em 2026-00086 (emenda 193 da
+     Comissão 100), o apoiador 4 entrou com o GND3 inteiro (137.335,00, saldo restante 0,00).
+  6. "Confirmar" (só habilita com parlamentar + CNPJ válidos).
 - Tabela: Beneficiário / Emenda Parlamentar / Tipo Emenda / GND (R$) / Valor Total (R$) / Ações (lápis,
   olho, lixeira), com total no rodapé. A coluna Emenda Parlamentar mostra "<ano>.<código do
   parlamentar>.<código da emenda> - <nome do parlamentar>" com o nome atual do cadastro: se o nome do

@@ -5,7 +5,7 @@ description: Use when Transferegov.br / Esteira de Parcerias returns ER039 ("CNP
 
 # Cadastros na Esteira: OSC (Terceiro Setor) e usuários do ente
 
-**REQUIRED BACKGROUND:** use `transferegov:navegacao` (login, regras de confirmação, `telas.md`, `erros.md`).
+**REQUIRED BACKGROUND:** use `transferegov:transferegov` (login, regras de confirmação, `telas.md`, `erros.md`).
 
 ## Cadastrar OSC no Terceiro Setor (resolve ER039)
 
@@ -14,7 +14,7 @@ Consultar Receita, SEI ou painéis não muda nada: o que resolve é este cadastr
 
 1. Confira se o vínculo ativo tem permissão de cadastro. No catálogo de perfis do treinamento, **só o
    "Cadastrador de Terceiro Setor - Nível 1" tem "Inserir" em Terceiro Setor**; o Gestor Repassador não
-   tem (`navegacao/perfis.md`). Na reunião de referência, quem cadastrou era administrador. A própria OSC
+   tem (`transferegov/perfis.md`). Na reunião de referência, quem cadastrou era administrador. A própria OSC
    também pode se cadastrar pelo "Autocadastro". Se faltar permissão, pare e diga isso ao usuário.
    O módulo de Cadastro (`/ep-cadastro-web/`) é outro app. Se ele pedir login de novo, o usuário
    entra pelo gov.br como antes.

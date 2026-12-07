@@ -5,7 +5,7 @@ description: Use when a recebedor/proponente (OSC, município, ente) must create
 
 # Incluir e enviar proposta (recebedor)
 
-**REQUIRED BACKGROUND:** use `transferegov:navegacao` (login, regras de confirmação, `erros.md`). Telas
+**REQUIRED BACKGROUND:** use `transferegov:transferegov` (login, regras de confirmação, `erros.md`). Telas
 e campos desta fase: **`telas.md`** nesta pasta.
 
 ## Visão geral
@@ -53,7 +53,7 @@ Mostre o resumo e espere o "ok". Ele cobre os "Salvar Rascunho", **não** o envi
 
 ## Passos
 
-1. **Login e vínculo.** Login pelo usuário (`transferegov:navegacao`). Confira que a unidade ativa é a do
+1. **Login e vínculo.** Login pelo usuário (`transferegov:transferegov`). Confira que a unidade ativa é a do
    recebedor.
 2. **Leia o programa.** ☰ > Programa, pesquise o código, olho → Detalhamento. Anote: categorias
    autorizadas, anexos "Obrigatório" (Configuração de Anexos), se o Plano de Trabalho é dispensado,
@@ -73,7 +73,7 @@ Mostre o resumo e espere o "ok". Ele cobre os "Salvar Rascunho", **não** o envi
    - "Salvar Rascunho" → "(IN001) Inclusão realizado(a) com sucesso!". **Anote o código da parceria e o
      `<id>`** da URL `/atos-prep/proposta/edicao/<id>`: a consulta do recebedor só tem "Visualizar".
    - Sessão de ~20 min: salve a cada bloco e sempre antes de trocar de aba ou de tela
-     (`transferegov:navegacao`).
+     (`transferegov:transferegov`).
    - Participantes (sub-aba): só se o passo 0 pediu.
 5. **Plano de Trabalho.** Pode vir em dois momentos: junto com a proposta (manual de 2024) ou **depois
    de a proposta ser aprovada** (visto no treinamento: situação "Proposta Aprovada e Plano de Trabalho

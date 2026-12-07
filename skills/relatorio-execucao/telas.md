@@ -50,8 +50,8 @@ atual destes dois **não foi visto**.
   - "Tipo": texto, placeholder "Informe o tipo de anexo". Ex. do manual: "Relatório
     fotográfico/Declaração de recebimento de bem/Nota Fiscal".
   - Funcionalidade: select, placeholder "Selecione a funcionalidade".
-  - "+" adiciona a linha. A tabela tem a coluna "Obrigatório" (checkbox) (`navegacao/telas.md`).
-- Funcionalidades vistas na 2.39.2 (`navegacao/telas.md`): Análise Relatório de Execução, Análises,
+  - "+" adiciona a linha. A tabela tem a coluna "Obrigatório" (checkbox) (`transferegov/telas.md`).
+- Funcionalidades vistas na 2.39.2 (`transferegov/telas.md`): Análise Relatório de Execução, Análises,
   Dados, Instrumento, Intervenções, Outros, Plano de Trabalho, Publicações, Relatório de Execução,
   Subrogação.
 - Rodapé: "Voltar" | **"Salvar"** (programa disponibilizado, manual). Mensagem de sucesso **não
@@ -166,9 +166,9 @@ Nenhuma mensagem AT ou ER desta fase aparece nos manuais. Se surgir uma, anote c
   "Relatório de Execução" serve aos anexos do proponente e "Análise Relatório de Execução" aos do
   parecer. Não confirmado: a escolha é do usuário.
 - **Lápis em programa "Disponibilizado":** o manual mostra lápis e edição da Configuração de Anexos num
-  programa disponibilizado; `navegacao/telas.md` (2.39.2) diz que o lápis só aparece em "Em
+  programa disponibilizado; `transferegov/telas.md` (2.39.2) diz que o lápis só aparece em "Em
   Elaboração". Se não houver lápis, pare e pergunte.
-- **Botão de gravação do programa:** "Salvar" no manual (programa disponibilizado); `navegacao/telas.md`
+- **Botão de gravação do programa:** "Salvar" no manual (programa disponibilizado); `transferegov/telas.md`
   só registra "Salvar Rascunho" e "Disponibilizar" (programa em elaboração).
 - **Abas do programa:** o manual mostra "Contrapartida" e uma aba cortada ("So..."). A aba
   Contrapartida também apareceu no Detalhamento do Programa no treinamento 2.39.2.

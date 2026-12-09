@@ -20,7 +20,8 @@ pode fazer em produção.
 - **Treinamento: Fundo não cria programa.** Lá, "Gestor Repassador - Atos Preparatórios - nível 1" só
   pode ser dado a usuário de **Ente Federal, Ente Estadual/Distrital ou Empresa/Consórcio**, e nenhum
   dos 234 programas tinha um Fundo como repassador (196 de Ente Estadual, 36 de Ente Federal, 2 de
-  Empresa/Consórcio).
+  Empresa/Consórcio). Um fundo de teste com usuário próprio confirmou: sem botão "Incluir" e ER021
+  (seção "Teste" abaixo).
 - **Perfil que deixa o Fundo criar programa em produção: não confirmado.** A lista de perfis de
   produção para Fundo (`perfil/selecionavel?tipoUnidade=4`) também não tem o Gestor Repassador de Atos
   Preparatórios. Tem três que o treinamento não tem: "Gestor Repassador - Fundo Específico - Nível 1"
@@ -78,34 +79,81 @@ filtros CNPJ do Fundo, Nome do Fundo, Situação do Cadastro, UF, Município, Es
 Usuário Vinculado ao Fundo. Tabela: CNPJ, Razão Social, Nome Fantasia, Ente, Ações. Detalhamento em
 `/cadastro/fundo/detalhamento/<id>`, edição em `/cadastro/fundo/edicao/<id>`.
 
-**Inclusão** ("Incluir"; passos do tutorial, telas não abertas no treinamento):
+**Inclusão** (testada sem CNPJ no treinamento 3.2.0, em 09/12/2026; URL `/cadastro/fundo/edicao`):
 
 1. Pesquise antes, para não duplicar.
-2. Com CNPJ: informe e clique "Buscar". Os dados da Receita vêm preenchidos e não se editam (IN002).
-   Sem CNPJ: "Adicionar sem CNPJ" e preencha nome, endereço e os demais dados básicos.
-3. **Vinculado a**: escolha a Esfera e o ente. O ente pode ser uma secretaria: no treinamento, o FESP/RR
-   está ligado à Secretaria de Estado da Segurança Pública, e os outros fundos estaduais ao "ESTADO DE
-   RORAIMA".
-4. Complemento: Telefone, E-mail (e adicionais, opcionais) e **Fundamento Legal**, obrigatório, até
+2. A tela "Inclusão de Fundo" abre só com o campo CNPJ e os botões "Buscar dados na Receita Federal" e
+   **"Incluir sem CNPJ"** (o tutorial chama de "Adicionar sem CNPJ"). Com CNPJ, os dados da Receita vêm
+   preenchidos e não se editam (IN002).
+3. Sem CNPJ, a aba **Dados Básicos** pede: Nome do Fundo, Logradouro, Número (opcional), Complemento
+   (opcional), UF, Município (libera depois da UF), Bairro e CEP.
+4. **Vinculado a**: escolha a Esfera ("Estadual/Distrital") e depois o ente. No vínculo "ESTADO DE
+   RORAIMA - G E R" o select só ofereceu 3 unidades: ESTADO DE RORAIMA, SECRETARIA DE ESTADO DA
+   SEGURANCA PUBLICA DE RORAIMA e SECRETARIA DE ESTADO DE CONVENIOS - SECONV. O FESP/RR do treinamento
+   está ligado à secretaria de segurança; os outros fundos estaduais, ao "ESTADO DE RORAIMA".
+5. Complemento: Telefone, E-mail (e adicionais, opcionais) e **Fundamento Legal**, obrigatório, até
    4.000 caracteres.
-5. Anexos, opcionais.
-6. Abas **Usuários**, **Mandatos** e **Histórico**. "Salvar" fecha o cadastro.
+6. Anexos, opcionais. Limites: planilhas e documentos 60 MB, imagens 1 MB.
+7. "Salvar". Sem usuário cadastrador vem o **AT023** do Cadastro ("Sem um usuário cadastrador
+   ativo..."); "Sim" grava, com "(IN001) Inclusão realizado(a) com sucesso!", e volta para a consulta.
+   O Fundo já nasce **Ativo**. Para achar o id, pesquise pelo nome.
+
+As abas são Dados Básicos, Usuários e Mandatos na inclusão; o Histórico aparece depois de salvo.
 
 Trocar o ente de um fundo já cadastrado dispara o aviso "Ao alterar o Ente os usuários que já foram
 vinculados ao Fundo podem ficar inconsistentes. Deseja limpar os usuários deste Fundo?" (texto do
 código, não visto na tela).
 
-**Usuários do Fundo:** aba Usuários > "Incluir Usuário" abre o modal "Inclusão de Usuário" com duas
-opções:
+**Usuários do Fundo** (testado no treinamento 3.2.0):
 
-- **Usuário Vinculado ao Ente/Fundo**: um select com as pessoas que já têm vínculo no ente do fundo (no
-  treinamento, 113 pessoas do Estado de Roraima).
-- **Usuário Externo**: CPF e "Buscar na Receita".
+1. Edição do Fundo > aba **Usuários** > botão **"Incluir Usuário"** (ícone ao lado da lista). Sem
+   usuários, a tela mostra o AT005 ("Nenhum usuário está vinculado ao Fundo").
+2. O modal "Inclusão de Usuário" tem dois rádios:
+   - **Usuário Vinculado ao Ente/Fundo** (padrão): select "Usuário" com as pessoas que já têm vínculo
+     no ente do fundo (no treinamento, 113 pessoas do Estado de Roraima).
+   - **Usuário Externo**: CPF e "Buscar na Receita".
+3. Escolha a pessoa e clique o **"Incluir Usuário" de dentro do modal**. Sem esse clique o "Confirmar"
+   fica desabilitado.
+4. O mesmo modal passa a mostrar CPF, Nome, Situação na Receita e do Vínculo (leitura), **Cargo/Função**
+   (obrigatório), E-mail e Telefone Institucional (vêm preenchidos com os dados da pessoa) e a tabela
+   **Perfis**: escolha no select "Perfil" e clique **"Adicionar"**, um perfil de cada vez.
+5. "Confirmar" sem perfil dá ER013 + "(ER001) Perfil obrigatório(a)". Com perfil, abre "Confira os
+   vínculos ativos do usuário: ... Deseja continuar?" > "Confirmar".
+6. **Isso ainda não grava**: só valida (`POST /usuariovinculo/validar`) e põe a pessoa na lista. Grave
+   com o **"Salvar"** da página: "(IN001) Alteração realizado(a) com sucesso!" (`PUT /fundo/<id>`).
+   Diferente do Ente Estadual, em que o último "Confirmar" já grava (`cadastros/SKILL.md`).
 
-Depois vêm cargo, e-mail, telefone e os perfis da lista acima, e "Confirmar". O usuário novo precisa
-entrar uma vez no módulo Cadastro e aceitar o Termo de Uso para o perfil funcionar. No treinamento, o
-passo seguinte ao select não foi visto: o "Confirmar" ficou desabilitado depois de escolher a pessoa
-por script.
+O select de Perfil ofereceu 8 opções (todas com o sufixo "( Intermediária )"): Cadastrador de Fundo -
+FaF, Gestor Executor - Especiais, Gestor Recebedor - FaF Nível 1 e 2, Gestor Recebedor - GF - Gestor
+Financeiro OPP, Gestor Repassador - FaF Nível 1 e 2, Operador Recebedor - GF - Operador Financeiro OPP.
+O "Ordenador de Despesas OPP", que está na lista da API, não aparece: ele é atribuído por conta bancária
+(`gestao-financeira`).
+
+O vínculo novo aparece na hora no avatar ("Selecione outro vínculo para operar:"), sem novo login. O
+cartão "Seus Vínculos" da home é só uma lista; a troca é pelo avatar.
+
+## Teste: o que um vínculo de Fundo faz na Esteira (treinamento)
+
+Feito em 09/12/2026, versão 3.2.0, com o fundo fictício **"FUNDO DE TESTE TREINAMENTO"** (id 34026,
+ligado ao ESTADO DE RORAIMA) e a conta repassadora de teste incluída nele como Cadastrador de Fundo -
+FaF e Gestor Repassador - FaF - Nível 1. Ele continua lá e pode ser reusado em outros testes.
+
+| O quê | Resultado no vínculo do Fundo |
+|---|---|
+| Menu ☰ | Cadastro (todos os itens), Programa, Gestão da Parceria > Parceria, Gestão Financeira > Analisar Classificação e Emitir Recibo do Incentivador, Execução > Relatório de Execução, Informações Gerenciais > Processamentos em Lote |
+| Gerenciar Programa | Abre para consulta, **sem o botão "Incluir"** |
+| URL direta `/atos-prep/programa/edicao` | Volta para a home com ER021 |
+| `GET /ep/api/seguranca/auth/authorization/PROGRAMA_ATOS_INSERIR` | 403, ER021 |
+| `GET /ep/api/seguranca/auth/authorization/PROPOSTA_ATOS_INSERIR` | 403, ER021 |
+| `GET /ep/api/atos-prep/cadastros/tipos-instrumento?idUnidade=34026` | Lista vazia. Para o ESTADO DE RORAIMA (401): Convênio, Termo de Fomento, Transferências Especiais |
+
+Conclusão: no treinamento, um Fundo não inclui programa por dois motivos, cada um suficiente sozinho:
+nenhum perfil que ele pode receber tem `PROGRAMA_ATOS_INSERIR`, e não há parametrização de parceria
+habilitada para ele. Em produção o FUNDES passou pelos dois (ver "Resposta curta"). O treinamento não
+reproduz esse caso: não tem os perfis novos, e a conta de teste não pode habilitar parametrização (isso é
+do Administrador da plataforma, `telas.md`).
+
+Ao terminar um teste assim, volte a conta ao vínculo do estado pelo avatar.
 
 ## Fundos de Roraima no treinamento
 
@@ -121,6 +169,9 @@ por script.
 
 Os usuários desses 5 fundos só têm perfis FaF. **Não há Fundo Estadual de Saúde** no treinamento. Os
 outros 29 são de municípios (assistência social, saúde, cultura).
+
+Desde 09/12/2026 há também o **FUNDO DE TESTE TREINAMENTO** (id 34026, sem CNPJ, ligado ao ESTADO DE
+RORAIMA), criado para os testes desta página. Ele não conta nos 34 acima.
 
 ## "Fundo" em "Programa atende a"
 

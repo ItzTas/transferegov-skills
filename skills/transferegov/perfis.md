@@ -13,7 +13,7 @@ ofício no cadastro do usuário).
 | Quero que a pessoa... | Perfil |
 |---|---|
 | Crie e disponibilize programas, cadastre parlamentar estadual, analise propostas (lado do órgão que repassa) | Gestor Repassador - Atos Preparatórios - nível 1 |
-| Ajude o gestor repassador na execução, sem todas as permissões dele | Executor Repassador - Atos Preparatórios - nível 1 |
+| Ajude o gestor repassador na execução, sem todas as permissões dele (só em Ente Federal ou Empresa/Consórcio; num ente estadual não aparece) | Executor Repassador - Atos Preparatórios - nível 1 |
 | Crie e envie propostas e plano de trabalho (lado da OSC/ente que recebe) | Gestor Recebedor - Atos Preparatórios - nível 1 |
 | Inclua e autorize pagamentos OPP como gestor financeiro | Gestor Recebedor - GF - Gestor Financeiro OPP - Nível 1 |
 | Autorize pagamentos OPP como ordenador de despesas (pessoa diferente do GF) | Gestor Recebedor - GF - Ordenador de Despesas OPP - Nível 1 |
@@ -22,6 +22,35 @@ ofício no cadastro do usuário).
 
 Os nomes acima estão exatamente como no catálogo (inclusive "nível" minúsculo em alguns). No combobox
 do cadastro de usuário eles podem aparecer com o sufixo "( Intermediária )".
+
+## Em que tipo de unidade cada perfil pode ser dado
+
+Cada perfil só pode ser dado a usuários de certos tipos de unidade. O cadastro de usuário de uma
+unidade só oferece os perfis do tipo dela. Fonte: campo "vínculos" do catálogo
+(`GET /ep/api/cadastro/perfil`) e lista da tela de usuário
+(`/ep/api/cadastro/perfil/selecionavel?tipoUnidade=<tipo>`), treinamento 3.2.0, 09/12/2026.
+
+| Perfil | Tipos de unidade |
+|---|---|
+| Gestor Repassador - Atos Preparatórios - nível 1 | Ente Federal, Ente Estadual/Distrital, Empresa/Consórcio |
+| Executor Repassador - Atos Preparatórios - nível 1 | Ente Federal, Empresa/Consórcio |
+| Gestor Recebedor - Atos Preparatórios - nível 1 | Ente Federal, Ente Estadual/Distrital, Ente Municipal, Colegiado, Terceiro Setor, Pessoa Física, Empresa/Consórcio |
+| Gestor Recebedor - GF - Gestor Financeiro OPP, Ordenador de Despesas OPP, Operador Financeiro OPP | Ente Estadual/Distrital, Ente Municipal, Fundo, Colegiado, Terceiro Setor, Pessoa Física, Empresa/Consórcio |
+| Gestor Recebedor - FaF - Nível 1 e 2 | Ente Estadual/Distrital, Ente Municipal, Fundo |
+| Gestor Repassador - FaF - Nível 1 e 2 | Ente Federal, Fundo |
+| Gestor  Executor - Especiais - Nível 1 | Ente Estadual/Distrital, Ente Municipal, Fundo |
+| Gestor Recebedor - Especiais - Nível 1 | Ente Estadual/Distrital, Ente Municipal |
+| Perfis de TED e os demais de Transferências Especiais | Ente Federal |
+| Cadastrador de \<tipo\> | Só o próprio tipo (Cadastrador de Fundo - FaF → Fundo) |
+
+Consequências:
+
+- **Fundo não tem perfil de Atos Preparatórios no treinamento**, e lá não cria programa nem envia
+  proposta. **Em produção é diferente**: há perfis a mais para Fundo (ex. "Gestor Repassador - Fundo
+  Específico - Nível 1") e o FUNDES de Roraima cria programa. Veja `fundos.md`.
+- **Ente Municipal não tem Gestor Repassador de Atos Preparatórios**: município só entra como recebedor.
+- Para ajudar o gestor repassador num ente estadual, não há Executor Repassador. A opção é dar outro
+  "Gestor Repassador - Atos Preparatórios".
 
 ## Esteira de Parcerias (convênios, fomento, emendas)
 
@@ -58,6 +87,8 @@ do cadastro de usuário eles podem aparecer com o sufixo "( Intermediária )".
   - Relatório de Execução: Download anexo, Editar, Editar Análise, Enviar para Análise, Histórico, Inserir, Inserir Anexo, Inserir Análise, Realizar Análise, Remover Análise
 
 ### Executor Repassador - Atos Preparatórios - nível 1
+
+Só pode ser dado em Ente Federal ou Empresa/Consórcio. Num ente estadual ele não aparece na lista.
 
 - **Atos Preparatórios**
   - Instrumento: Assinar testemunha, Download anexo, Inserir Anexo, Salvar

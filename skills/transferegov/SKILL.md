@@ -1,6 +1,6 @@
 ---
 name: transferegov
-description: Use when operating Transferegov.br / Esteira de Parcerias (parcerias.transferegov.sistema.gov.br or the training environment tre-siconv) through a browser or Playwright - logging in with gov.br, finding a menu or screen, reading an error code like ER039, ER148, ER001, AT001, AT008, or before any save, enviar, disponibilizar or autorizar action there. Covers state-level (estadual) emendas parlamentares.
+description: Use when operating Transferegov.br / Esteira de Parcerias (parcerias.transferegov.sistema.gov.br or the training environment tre-siconv) through a browser or Playwright - logging in with gov.br, finding a menu or screen, reading an error code like ER039, ER148, ER001, AT001, AT008, asking which profile a user or a Fundo (fundo estadual, fundo a fundo) can have, or before any save, enviar, disponibilizar or autorizar action there. Covers state-level (estadual) emendas parlamentares.
 ---
 
 # Transferegov: navegação e regras de operação
@@ -27,6 +27,8 @@ Os módulos são apps separados no mesmo domínio:
 
 Telas, campos e URLs exatos: **`telas.md`**. Códigos de mensagem: **`erros.md`**. O que cada perfil de
 usuário pode fazer: **`perfis.md`** (antes de dizer "não tem permissão", confira lá qual perfil tem).
+Fundo (cadastro, perfis, programa com fundo repassador, diferenças entre treinamento e produção):
+**`fundos.md`**.
 
 ## Ciclo de vida e qual skill usar
 

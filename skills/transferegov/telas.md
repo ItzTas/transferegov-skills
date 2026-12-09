@@ -122,8 +122,11 @@ treinamento 3.1.0, nos cinco vínculos estaduais da conta de teste):
 **Produção RR, 07/12/2026:** no vínculo da SESAU, `tipos-instrumento` devolveu só "Termo de Fomento";
 o "Convênio" não estava habilitado para ela. A SEINF já tinha programas de convênio com município
 (2026-00091 e 2026-00093), com a parceria "Convênio / Decreto Estadual nº 40.332-E, de 24 de março de
-2026". O decreto no SEI é o **40.322-E** (SEI 22008984); o "40.332" é o nome gravado na
-parametrização. Programa de convênio ganha a aba **Contrapartida** (regra "Administração Pública
+2026". O decreto no SEI é o **40.322-E** (SEI 22008984); o "40.332" veio da planilha que o órgão
+mandou ao administrador para pedir a parametrização. Avisado, o administrador corrigiu o normativo no
+mesmo dia, e os programas que já usavam a parametrização passaram a mostrar o número novo: o campo
+Parceria/Normativo lê a parametrização. A Norma Instituidora é texto do programa e continua como foi
+digitada. Programa de convênio ganha a aba **Contrapartida** (regra "Administração Pública
 Municipal, 2% à 10%") e a Origem de Recurso "Contrapartida" + "Repasse".
 
 **Mandato do ente não trava esses campos.** No treinamento, o mandato do ente de MG foi encerrado na

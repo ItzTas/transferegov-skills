@@ -7,6 +7,9 @@ description: Use when Transferegov.br / Esteira de Parcerias returns ER039 ("CNP
 
 **REQUIRED BACKGROUND:** use `transferegov:transferegov` (login, regras de confirmação, `telas.md`, `erros.md`).
 
+Cadastro de **Fundo** (ex.: fundo estadual) e os perfis que um usuário de fundo pode ter:
+`transferegov/fundos.md`.
+
 ## Cadastrar OSC no Terceiro Setor (resolve ER039)
 
 O ER039 significa que o CNPJ não existe **dentro da Esteira**. Estar ativo na Receita não basta.

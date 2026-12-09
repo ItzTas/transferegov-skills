@@ -73,6 +73,19 @@ abrir e conferir:
 
 Nunca deixe um campo sem origem.
 
+**Diga também o porquê de cada escolha que não é cópia literal.** Origem diz de onde veio o texto;
+o porquê diz por que esse valor e não outro. Exemplos:
+
+- Público-Alvo "População do Estado de Roraima.": "o plano de trabalho (SEI n, seção Local de
+  Execução) diz que o projeto atende o estado todo". Para "População do município de Caracaraí.",
+  cite o trecho que restringe a Caracaraí.
+- Valor copiado de outro programa: diga por que aquele programa serve de modelo (mesma ação, mesmo
+  órgão) e se você conferiu que o caso atual é igual.
+
+Copiar de outro programa **não prova abrangência**: o 2026-00084 dizer "Estado de Roraima" não
+prova que o projeto novo atende o estado todo. Confira no ofício e no plano de trabalho do caso
+atual. Se as fontes divergem (ex. ofício genérico, plano só em Boa Vista), mostre as duas e pergunte.
+
 ## Código orçamentário (campo Unidade Gestora)
 
 O código que vale é o da **unidade que executa a emenda**, e ela pode não ser a secretaria. Em 2026,
@@ -96,6 +109,11 @@ Onde achar, do mais direto ao menos direto:
 | SECULT | 34101 Secretaria de Estado da Cultura e Turismo | — | 0001 |
 
 Fonte da tabela: MTO 2025, Anexos III e IV. A 20601/0001 foi confirmada num PED de novembro de 2026.
+
+Emenda paga pelo fundo pode ter como repassador a secretaria ou o **próprio fundo**: em produção, o
+FUNDES tem vínculo próprio e cria programa (rascunho 2026-00097). Qual dos dois usar é decisão do órgão,
+então pergunte. Com a secretaria como repassadora, o fundo só aparece no código da Unidade Gestora.
+Detalhes em `transferegov/fundos.md`.
 
 No programa 2026-00084 (emenda 1, SESAU) o usuário pôs **`20101`** (UO da secretaria) no campo
 Unidade Gestora, e o campo aceitou só os 5 dígitos. Não está registrado o que foi posto nos programas

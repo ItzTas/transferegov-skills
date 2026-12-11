@@ -409,18 +409,17 @@ CNPJ tem máscara: preencher o campo de uma vez (`fill`) não habilita a lupa; d
 - Consulta: `/ep-cadastro-web/cadastro/ente-estadual/consulta` (filtro UF; resultado em árvore, com o
   Estado e as secretarias). Edição: `/ente-estadual/edicao/<id>`, com abas Dados Básicos / Usuários /
   Mandatos / Histórico.
-- Aba Usuários → "+" → modal "Inclusão de Usuário". Como o CPF é informado antes do modal **não foi
-  visto**. Campos do modal:
-  - Cargo/Função
-  - E-mail Institucional (obrigatório)
-  - Telefone Institucional (máscara `(99) 99999-9999`)
-  - Perfil (select com busca) + "+"
-  - Perfis Restritos (Perfil + Número do Processo SEI + Ofício)
-- Perfis vistos:
-  - "Gestor Repassador - Atos Preparatórios - Nível 1 ( Intermediária )"
-  - "Gestor Recebedor - Atos Preparatórios - Nível 1 ( Intermediária )"
-  - "Cadastrador de Ente Estadual/Distrital..."
-- "Confirmar" abre um diálogo com os vínculos ativos do usuário → "Confirmar" → IN001.
+- Aba Usuários → "+" ("Incluir Usuário") → modal "Inclusão de Usuário":
+  - Primeiro só o **CPF**, com a lupa "Buscar informações na Receita Federal"
+    (`GET /ep/api/cadastro/usuario/cpf?cpf=...&codigoTipoUnidade=5`).
+  - Depois da lupa aparecem Nome e Situação do Vínculo (só leitura) e os campos Cargo/Função, E-mail
+    Institucional e Telefone Institucional (máscara `(99) 99999-9999`). Os três são obrigatórios.
+  - Tabela **Perfis**: select "Perfil" + "Adicionar", um por vez. As opções vêm de
+    `perfil/selecionavel?tipoUnidade=5`.
+  - Seção recolhida "Outros Vínculos do Usuário".
+- "Confirmar" abre um diálogo com os vínculos ativos do usuário → "Confirmar". Esse passo só valida
+  (`POST /usuariovinculo/validar`). Quem grava é o **"Salvar"** da página (`PUT /enteestadual/<id>` →
+  IN001). Passo a passo e alcance do cadastrador: `cadastros/SKILL.md`.
 
 ## Modal Anexo e limites de arquivo
 

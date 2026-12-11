@@ -121,7 +121,7 @@ código, não visto na tela).
    vínculos ativos do usuário: ... Deseja continuar?" > "Confirmar".
 6. **Isso ainda não grava**: só valida (`POST /usuariovinculo/validar`) e põe a pessoa na lista. Grave
    com o **"Salvar"** da página: "(IN001) Alteração realizado(a) com sucesso!" (`PUT /fundo/<id>`).
-   Diferente do Ente Estadual, em que o último "Confirmar" já grava (`cadastros/SKILL.md`).
+   No Ente Estadual é igual (`cadastros/SKILL.md`).
 
 O select de Perfil ofereceu 8 opções (todas com o sufixo "( Intermediária )"): Cadastrador de Fundo -
 FaF, Gestor Executor - Especiais, Gestor Recebedor - FaF Nível 1 e 2, Gestor Recebedor - GF - Gestor

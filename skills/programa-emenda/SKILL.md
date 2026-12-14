@@ -267,8 +267,12 @@ esse formato "incompleto" e pediu o de antes.
 1. **Na primeira linha, o programa e o processo principal:** código, id, nome, situação e o número
    do processo SEI de onde vêm os dados.
 2. **Uma tabela por aba, na ordem da tela:** Dados, Beneficiários e Contas, Plano de Trabalho,
-   Requisitos, Configuração de Anexos. Colunas: `# | Campo | Valor | Fonte`. As abas copiadas
-   inteiras de outro programa podem ter só `# | Campo | Valor`, com "(cópia do 2026-000NN)" no título.
+   Requisitos, Configuração de Anexos. Colunas: `# | Campo | Valor | Fonte`, em todas as abas,
+   inclusive nas copiadas de outro programa. **Nenhum campo gravado fica sem linha nem sem Fonte**:
+   Valor Global, Origem de Recurso, Categoria, Norma, UG, conta, período, os campos do Plano de
+   Trabalho e cada requisito ou tipo de anexo também. Antes de mandar, compare as linhas com os
+   campos preenchidos no `GET /ep/api/atos-prep/programa/<id>` e acrescente o que faltar. Em
+   14/12/2026 o usuário cobrou o Valor Global sem fonte: "não é pra faltar fonte".
 3. **Todo documento do SEI leva o número SEI entre parênteses**, mais a página e o trecho quando
    ajudar. Exemplo: `Ofício 528 (25419175), p. 1, "Meta:"`. O usuário cola o número na barra de
    pesquisa do SEI. Documento que está **em outro processo** leva também o número desse processo

@@ -243,7 +243,8 @@ quando parar antes do Disponibilizar (sessão caiu, usuário pediu para parar, e
    recarregamento.
 2. **Compare com o resumo aprovado no passo 0**, campo por campo.
 3. **Mostre o resultado ao usuário**, começando pelo código e nome do programa, situação final (e a tag
-   de recebimento) e período de propostas, e depois em três grupos:
+   de recebimento) e período de propostas. O que entrou vai nas tabelas de "Fontes, campo a campo"
+   (abaixo), sempre com a coluna Fonte, sem esperar o usuário pedir. Depois, três grupos:
    - **Entrou:** campo e valor gravado.
    - **Não entrou ou ficou diferente:** campo, valor esperado, o que a tela mostra e o motivo, se
      souber (ex. AT018 de mandato da OSC, anexo que faltou, campo que não salvou).
@@ -258,19 +259,27 @@ quando parar antes do Disponibilizar (sessão caiu, usuário pediu para parar, e
 
 ### Fontes, campo a campo
 
-Quando o usuário pedir as fontes, mande neste formato, que ele aprovou:
+Use este formato, que o usuário aprovou, **toda vez** que mostrar os dados de um programa: no resumo
+do passo 0, no relatório do fim e quando ele pedir as fontes. Não troque por uma lista solta de
+"Como conferir" nem por uma tabela à parte de processos com apelidos: em 14/12/2026 o usuário achou
+esse formato "incompleto" e pediu o de antes.
 
-1. **Uma tabela por aba, na ordem da tela:** Dados, Beneficiários e Contas, Plano de Trabalho,
+1. **Na primeira linha, o programa e o processo principal:** código, id, nome, situação e o número
+   do processo SEI de onde vêm os dados.
+2. **Uma tabela por aba, na ordem da tela:** Dados, Beneficiários e Contas, Plano de Trabalho,
    Requisitos, Configuração de Anexos. Colunas: `# | Campo | Valor | Fonte`. As abas copiadas
    inteiras de outro programa podem ter só `# | Campo | Valor`, com "(cópia do 2026-000NN)" no título.
-2. **Todo documento do SEI leva o número SEI entre parênteses**, mais a página e o trecho quando
+3. **Todo documento do SEI leva o número SEI entre parênteses**, mais a página e o trecho quando
    ajudar. Exemplo: `Ofício 528 (25419175), p. 1, "Meta:"`. O usuário cola o número na barra de
-   pesquisa do SEI.
-3. **Diga de onde vem o que não é do SEI:** "Cópia do 2026-000NN" (outro programa no Transferegov),
+   pesquisa do SEI. Documento que está **em outro processo** leva também o número desse processo
+   (ex. `Ofício 473 (24863929, processo 17302.001103/2026.32), p. 1, "Meta Atual"`).
+4. **Diga de onde vem o que não é do SEI:** "Cópia do 2026-000NN" (outro programa no Transferegov),
    a planilha e a linha, um pedido do usuário na conversa, "Automático".
-4. **Marque com ⚠️ o texto escrito por você** (resumo ou dedução sem frase igual no documento) e
+5. **Marque com ⚠️ o texto escrito por você** (resumo ou dedução sem frase igual no documento) e
    explique a partir de qual trecho.
-5. **Antes das tabelas**, uma frase explicando o que quer dizer "Cópia do ...". **Depois delas**, um
+6. **Anexos numa tabela própria:** `Descrição | Arquivo`, com o número SEI no nome do arquivo e o
+   processo quando o documento vem de outro (emprestado).
+7. **Antes das tabelas**, uma frase explicando o que quer dizer "Cópia do ...". **Depois delas**, um
    "Como conferir" com os números SEI para pesquisar e as linhas ⚠️ a reler.
 
 ## Erros comuns

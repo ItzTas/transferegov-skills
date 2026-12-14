@@ -9,7 +9,7 @@ plugin do Claude Code e também funcionam em outros agentes que leem `SKILL.md`,
 |---|---|
 | `transferegov:transferegov` | Login gov.br, menus, URLs, ambiente de treinamento, códigos de mensagem e as regras de quando pedir confirmação. As outras skills partem desta. |
 | `transferegov:programa-emenda` | Programa de emenda, do parlamentar até o Disponibilizar (repassador). |
-| `transferegov:cadastros` | Cadastro de OSC em Terceiro Setor (resolve o ER039) e de usuário num ente estadual. |
+| `transferegov:cadastros` | OSC fora da Esteira (ER039: consultar e avisar, nunca cadastrar) e usuário num ente estadual. |
 | `transferegov:proposta` | Incluir e enviar a proposta (recebedor). |
 | `transferegov:analise-proposta` | Analisar a proposta recebida: iniciar, parecer, complementação, conclusão (repassador). |
 | `transferegov:readequacao` | Readequação do plano de trabalho (pedido e análise) e intervenção/ID Obrasgov. |

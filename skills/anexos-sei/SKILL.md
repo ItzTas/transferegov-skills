@@ -10,7 +10,8 @@ description: Use when files from an SEI process (estatuto, ata, certidões, chec
 ## Visão geral
 
 O fluxo tem três etapas: escolher os documentos no SEI, conseguir os arquivos **em disco** e subir com
-o Playwright. A parte difícil é a do meio, porque o MCP do SEI não grava arquivo em disco.
+o Playwright. O MCP do SEI não grava arquivo direto: o PDF sai do `sei_baixar_anexo` em base64 e é
+decodificado para o disco (etapa 2).
 
 ## 1. Escolher os documentos (MCP do SEI)
 
@@ -30,13 +31,28 @@ o Playwright. A parte difícil é a do meio, porque o MCP do SEI não grava arqu
 
 Para "documentos de habilitação da entidade", mostre essas opções e pergunte ao usuário onde anexar.
 
+**Antes de subir, pergunte também os nomes.** Mostre uma tabela com uma linha por arquivo (destino,
+Descrição, nome do arquivo), pergunte uma vez só e espere a resposta. Não invente a Descrição nem o
+nome do arquivo, nem quando parecer óbvio.
+
 ## 2. Conseguir os arquivos em disco
 
 | Caminho | Quando |
 |---|---|
-| **Usuário baixa** do SEI e passa os caminhos absolutos | Padrão. Funciona sempre. |
+| `sei_baixar_anexo` + `jq` | **Padrão** para documentos externos (📎), até 10 MB. Testado em 11 e 14/12/2026. |
+| **Usuário baixa** do SEI e passa os caminhos absolutos | Documentos internos (📄) ou acima de 10 MB. |
 | Playwright abre o SEI web, logado pelo usuário, e baixa o documento | Alternativa **não testada**. Confira o caminho do arquivo baixado antes de usar. |
-| `sei_baixar_anexo` | **Não use para subir arquivo.** Ele devolve base64 dentro da conversa (limite de 10 MB, só documentos externos 📎). Um PDF comum enche o contexto. No máximo, use para confirmar o tamanho. |
+
+Com um PDF comum, o resultado do `sei_baixar_anexo` passa do limite da conversa e o Claude Code o grava
+num arquivo (o aviso traz o caminho). Não leia esse arquivo: decodifique direto para o disco, numa
+pasta nova só para isso:
+
+```bash
+jq -r '.result|fromjson|.base64' ARQUIVO_DO_AVISO | base64 -d > "PASTA/Nome combinado.pdf"
+```
+
+Confira o tamanho em bytes contra o `tamanho` do documento em `sei_arvore_processo`. Se o
+`sei_baixar_anexo` não achar o documento pelo id interno, passe o número SEI (protocoloFormatado).
 
 Documentos **internos** do SEI (📄: despacho, parecer, nota técnica) não são PDF prontos: o usuário
 gera o PDF no SEI ("Gerar PDF") e passa o arquivo.
@@ -59,10 +75,18 @@ caminhos absolutos e leia cada PDF antes (certidão vencida ou documento pessoal
    | OSC: Terceiro Setor > Anexos | "Incluir" (na própria tela) | Anexo, Tipo do Anexo (Opcional) | "Salvar" da OSC |
 
 2. Clique em "Selecione os arquivos" e use `browser_file_upload` com os **caminhos absolutos**.
-3. Preencha Tipo/Descrição com o que foi combinado no passo 1 e confirme.
+3. Preencha Tipo e Descrição e use o nome de arquivo combinados com o usuário (seção "Onde cada
+   documento vai"). Confirme.
 4. **Grave a tela.** No programa, a tabela mostra "Será gerado após salvar" até você clicar em
    "Salvar Rascunho". Sem isso, o anexo se perde. Espere o IN001.
 5. Confira a tabela: cada arquivo do passo 1 tem que aparecer com Nome do Arquivo e Data e Hora.
+
+**A descrição não se edita depois de salva.** No programa, o "Detalhar" do anexo só mostra os dados.
+Para trocar o nome, anexe o arquivo de novo com a descrição nova (testado em 14/12/2026, programa
+disponibilizado no FUNDES). O arquivo precisa ter **outro nome**: com o mesmo nome de um anexo que já
+está no programa, ele é descartado sem aviso e o salvamento devolve IN001 mesmo assim. **Pergunte ao
+usuário o nome novo**; não renomeie por conta própria. Depois de salvar, confira pela API ou pela
+tabela, não só pelo IN001.
 
 ## Ao terminar
 

@@ -111,8 +111,9 @@ disponibilizado) e espere o IN001 (`transferegov:transferegov`).
 1. **Parlamentar.** ☰ > Gestão da Parceria > Parlamentar Estadual (ou a URL
    `/ep-atos-prep-web/atos-prep/parlamentar-estadual/consulta`) e pesquise pelo código e ano.
    - Se der AT001: clique "Incluir" e preencha Ano, Código, Tipo, Nome → "Salvar" → IN001.
-2. **OSC.** Em Cadastro > Demais Instituições > Terceiro Setor, pesquise pelo CNPJ. Se não existir, use
-   `transferegov:cadastros` **antes** de seguir. Isso evita o ER039 no passo 4.
+2. **OSC.** Em Cadastro > Demais Instituições > Terceiro Setor, pesquise pelo CNPJ. Se não existir,
+   **não cadastre a OSC** (`transferegov:cadastros`): avise o usuário, porque quem se cadastra é a
+   própria OSC. Siga com o programa em rascunho e deixe o beneficiário para depois.
 3. **Programa, aba Dados.** Menu ☰ > Programa > "Incluir".
    - Antes de clicar "Incluir", confira o vínculo à direita do breadcrumb: tem que ser a unidade
      repassadora dona do programa (ex. a SECULT).
@@ -255,11 +256,28 @@ quando parar antes do Disponibilizar (sessão caiu, usuário pediu para parar, e
    programa. Só leve para a skill o que vale para qualquer
    usuário (critério em `padroes.md`).
 
+### Fontes, campo a campo
+
+Quando o usuário pedir as fontes, mande neste formato, que ele aprovou:
+
+1. **Uma tabela por aba, na ordem da tela:** Dados, Beneficiários e Contas, Plano de Trabalho,
+   Requisitos, Configuração de Anexos. Colunas: `# | Campo | Valor | Fonte`. As abas copiadas
+   inteiras de outro programa podem ter só `# | Campo | Valor`, com "(cópia do 2026-000NN)" no título.
+2. **Todo documento do SEI leva o número SEI entre parênteses**, mais a página e o trecho quando
+   ajudar. Exemplo: `Ofício 528 (25419175), p. 1, "Meta:"`. O usuário cola o número na barra de
+   pesquisa do SEI.
+3. **Diga de onde vem o que não é do SEI:** "Cópia do 2026-000NN" (outro programa no Transferegov),
+   a planilha e a linha, um pedido do usuário na conversa, "Automático".
+4. **Marque com ⚠️ o texto escrito por você** (resumo ou dedução sem frase igual no documento) e
+   explique a partir de qual trecho.
+5. **Antes das tabelas**, uma frase explicando o que quer dizer "Cópia do ...". **Depois delas**, um
+   "Como conferir" com os números SEI para pesquisar e as linhas ⚠️ a reler.
+
 ## Erros comuns
 
 | Sintoma | Causa e correção |
 |---|---|
-| ER039 ao pesquisar o CNPJ | OSC fora da Esteira. Cadastre em Terceiro Setor (`transferegov:cadastros`) e pesquise de novo no mesmo modal. |
+| ER039 ao pesquisar o CNPJ | OSC fora da Esteira. **Não cadastre:** avise o usuário, porque a própria OSC faz o Autocadastro (`transferegov:cadastros`). Salve o rascunho sem o beneficiário e inclua depois. |
 | ER148 quando o usuário disponibiliza | GND4 informado sem categoria de Investimento. Edite o beneficiário e deixe GND4 vazio, ou marque a categoria de Investimento; depois peça ao usuário que clique Disponibilizar de novo. |
 | Lupa do parlamentar não acha nada | Parlamentar não cadastrado, ou ano/código diferente. Volte ao passo 1. |
 | "Confirmar" do beneficiário desabilitado | Faltou clicar numa das lupas (parlamentar ou CNPJ). |

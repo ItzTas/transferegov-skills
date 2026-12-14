@@ -35,7 +35,7 @@ Fundo (cadastro, perfis, programa com fundo repassador, diferenças entre treina
 | Fase | Quem | Skill |
 |---|---|---|
 | Programa de emenda, parlamentar, beneficiário, Disponibilizar | Repassador | `transferegov:programa-emenda` |
-| OSC no Terceiro Setor, usuário do ente | Repassador/administrador | `transferegov:cadastros` |
+| OSC fora da Esteira (só consultar e avisar, nunca cadastrar), usuário do ente | Repassador/administrador | `transferegov:cadastros` |
 | Proposta (Em Elaboração → Em Análise) | Recebedor (OSC) | `transferegov:proposta` |
 | Análise da proposta (Iniciar Análise, parecer, complementação, conclusão) | Repassador | `transferegov:analise-proposta` |
 | Readequação do plano, intervenção/Obrasgov | Recebedor pede, repassador analisa | `transferegov:readequacao` |
@@ -104,6 +104,8 @@ usuário.
 | Ação | Regra |
 |---|---|
 | Consultar, pesquisar, abrir detalhamento | Livre. |
+| **Primeira vez** de uma ação de escrita (um tipo de cadastro, tela ou fluxo que ainda não foi feito com este usuário, mesmo que uma skill ensine) | Pare **antes de abrir o formulário** e peça permissão para aquela ação, dizendo o que vai gravar e onde. Um "ok"/"pode começar" da tarefa não cobre a primeira vez de uma ação nova. Na dúvida se já foi feita, trate como primeira vez. |
+| **Cadastrar OSC no Terceiro Setor** | **Nunca**, nem com pedido ou "ok". A própria OSC faz o Autocadastro (`transferegov:cadastros`). |
 | Incluir/Salvar/Salvar Rascunho | Siga o **modo de confirmação** combinado no início da tarefa (seção abaixo). **Exceção:** cada OPP (pagamento) tem o seu próprio "ok" antes de salvar (`transferegov:gestao-financeira`). |
 | **Disponibilizar** (programa) | **Nunca clique.** Quem clica "Disponibilizar" e o "Sim" do AT008 é o usuário, nem com "ok" ou pedido direto. Deixe o programa salvo, peça que ele clique e espere ele avisar (`transferegov:programa-emenda`, passo 8). Depois do primeiro save, o rodapé do programa mostra "Disponibilizar" **ao lado** de "Salvar Rascunho": clique o save só pelo nome exato (`getByRole('button', {name: 'Salvar Rascunho', exact: true})`, conferindo que há um único botão), nunca por posição, cor, ref antiga ou "o último botão do rodapé". |
 | **Enviar para Análise**, **Iniciar Análise**, **Encaminhar para Complementação**, **Concluir Análise**, aprovar/rejeitar, **Enviar ao Obrasgov**, **autorizar OPP** | **Sempre** pare e peça confirmação explícita, separada, para aquele item, mesmo com um "ok" geral. São ações que publicam, tramitam ou movem dinheiro, e várias não têm volta. "Faz rápido" ou "pode seguir" não autoriza. |
@@ -173,6 +175,7 @@ chega tarde demais.
 - Inventar menus do SICONV ("Programas > Consultar Programas", "Beneficiários Específicos"). Use `telas.md`.
 - Procurar o beneficiário antes de a OSC existir em Cadastro > Terceiro Setor (dá ER039). Veja
   `transferegov:cadastros`.
+- Cadastrar OSC no Terceiro Setor. Nunca: quem se cadastra é a própria OSC, pelo Autocadastro.
 - Trocar de aba ou de tela com dados preenchidos e não salvos. Salve o rascunho antes (seção do
   Playwright acima).
 - Tratar "Salvar Rascunho" como fim do trabalho. Programa só recebe propostas depois de Disponibilizar;
